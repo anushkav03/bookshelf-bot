@@ -97,7 +97,7 @@ export function ScanForm() {
       )}
 
       {/* Unmounted while scanning, so each result starts with fresh rows. */}
-      {!pending && state.status === "done" && <ReviewTable books={state.books} seconds={state.seconds} />}
+      {!pending && state.status === "done" && <ReviewTable books={state.books} />}
     </div>
   );
 }

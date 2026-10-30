@@ -10,7 +10,7 @@
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
-    "scan": "node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/scan-photo.mts",
+    "eval": "node --env-file-if-exists=.env --conditions=react-server --import tsx tests/eval.mts",
     "test": "node --conditions=react-server --import tsx --test 'tests/**/*.test.mts'"
   },
   "dependencies": {

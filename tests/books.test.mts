@@ -5,7 +5,8 @@
  *   Every way of adding books (typing one in, or saving a reviewed scan on /add) goes
  *   through the same rules:
  *   - bookInput: trims title/author, requires both (neither may be blank), caps lengths.
- *   - bookKey: the identity used to skip duplicates; ignores case and spacing, and treats a
+ *   - bookKey: the identity used to skip duplicates; ignores case, spacing, accents and
+ *     punctuation (via fold from src/lib/search.ts), and treats a
  *     missing author (older books saved before author was required) the same as an empty one.
  *   These are pure checks; no database is touched.
  *
@@ -28,6 +29,13 @@ import { bookInput, bookKey } from "../src/lib/books";
 // "The Hobbit" typed differently must still count as the same book.
 test("bookKey ignores case and spacing", () => {
   assert.equal(bookKey("The Hobbit", "J.R.R. Tolkien"), bookKey("  the   HOBBIT ", "j.r.r.  tolkien"));
+});
+
+// Accents and punctuation typed differently must still count as the same book.
+test("bookKey ignores accents and punctuation", () => {
+  assert.equal(bookKey("Ana María and the Fox", "Liana De la Rosa"), bookKey("Ana Maria and the Fox", "Liana De la Rosa"));
+  assert.equal(bookKey("Meredith, Alone", "Claire Alexander"), bookKey("Meredith Alone", "Claire Alexander"));
+  assert.equal(bookKey("The Hobbit", "J.R.R. Tolkien"), bookKey("The Hobbit", "JRR Tolkien"));
 });
 
 // Unknown author can arrive as null (database), "" (form) or undefined.

@@ -25,13 +25,7 @@ const FLAGS: Record<BookStatus, { color: string; label: string }> = {
   },
 };
 
-export function ReviewTable({
-  books,
-  seconds,
-}: {
-  books: ExtractedBook[];
-  seconds: number;
-}) {
+export function ReviewTable({ books }: { books: ExtractedBook[] }) {
   // Rows never reorder, so the array index is a stable key. The parent remounts this per scan.
   const [rows, setRows] = useState<Row[]>(() =>
     books.map((b) => ({
@@ -82,9 +76,9 @@ export function ReviewTable({
   return (
     <section className="flex flex-col gap-3">
       <p className="text-sm text-muted">
-        Found {books.length} {books.length === 1 ? "book" : "books"} in{" "}
-        {seconds}s. Check the yellow and red flags, fix anything wrong, tick
-        what you want, then save.
+        Found {books.length} {books.length === 1 ? "book" : "books"}. Check
+        the yellow and red flags, fix anything wrong, tick what you want, then
+        save.
       </p>
       <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full text-left text-sm">

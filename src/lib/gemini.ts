@@ -9,7 +9,7 @@ export const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const RETRYABLE = new Set([500, 503, 504]);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-const PROMPT = `You are cataloguing a personal library from a photo of a bookshelf.
+export const PROMPT = `You are cataloguing a personal library from a photo of a bookshelf.
 List every book in the photo, one entry per physical book, in order (left to right, top to bottom).
 - Spines are often vertical or upside down; read them in any orientation.
 - Use the title as printed. Drop series numbers, publisher names and logos.

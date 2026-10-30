@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { db } from "./db";
+import { fold } from "./search";
 
 /** Validation for a book from any source (manual form or edited scan row). Both fields required. */
 export const bookInput = z.object({
@@ -11,11 +12,12 @@ export const bookInput = z.object({
 export type NewBook = z.infer<typeof bookInput>;
 
 /**
- * Two books are the same if title and author match, ignoring case and spacing.
- * Author may still be null for books saved before it became required.
+ * Two books are the same if title and author match, ignoring case, spacing, accents and
+ * punctuation (the same folding as search). Author may still be null for books saved
+ * before it became required.
  */
 export function bookKey(title: string, author: string | null | undefined): string {
-  const norm = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
+  const norm = (s: string) => fold(s).replace(/\s+/g, " ").trim();
   return `${norm(title)}|${norm(author ?? "")}`;
 }
 

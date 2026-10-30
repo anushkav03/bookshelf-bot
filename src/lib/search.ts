@@ -6,8 +6,11 @@
 
 type Searchable = { title: string; author: string | null };
 
-/** One original character → its searchable form: lowercase, no accents, letters/digits/spaces only. */
-function fold(ch: string): string {
+/**
+ * Text → its searchable form: lowercase, no accents, letters/digits/spaces only.
+ * Used one character at a time here; the eval (tests/eval.mts) folds whole titles.
+ */
+export function fold(ch: string): string {
   return ch
     .normalize("NFKD")
     .replace(/\p{M}/gu, "") // accents and other combining marks

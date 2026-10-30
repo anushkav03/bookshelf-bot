@@ -2,10 +2,8 @@
 
 Prototype web app: upload a photo of a bookshelf → a vision LLM extracts the books as structured JSON → saved to SQLite → search by title, author, or keyword.
 
-## Branch rules (important)
-- This project lives **only** on the standalone orphan branch `bookshelf-bot` inside the `mini-projects` repo.
-- All work and commits for this project go on `bookshelf-bot`. Never merge it into `main` or any other branch, and never rebase it onto them.
-- Check `git branch --show-current` before committing.
+## Where it lives
+- This project lives in the `bookshelf-bot/` folder of the `mini-projects` repo, on `main`. Run all commands from that folder.
 
 ## Stack
 - **Framework:** Next.js 16 (App Router, `src/` dir) + TypeScript (strict). Cache Components is on: see AGENTS.md and read `node_modules/next/dist/docs/` before using unfamiliar APIs.
@@ -23,5 +21,5 @@ Prototype web app: upload a photo of a bookshelf → a vision LLM extracts the b
 - Schema change: edit `prisma/schema.prisma`, then `npm run db:migrate -- --name <change>` (then `npx prisma generate`; Prisma 7 doesn't auto-generate).
 - Check before committing: `npm test && npm run build && npm run lint`.
 - Tests live in `tests/` as `*.test.mts` (Node's built-in runner). Each file starts with a header comment: what it covers, the code under test, and how to run it.
-- Tune extraction without the UI: `npm run scan -- test-photos/<file>`. `test-photos/` contents are gitignored.
+- Compare models and prompts with `npm run eval -- [--model <name>] [--prompt <file.txt>]` (`tests/eval.mts`). It scores every photo in `test-photos/` that has a `<photo>.expected.json` answer key, 3 runs each. It calls the real API, so it is not part of `npm test`. `test-photos/` contents are gitignored.
 - Keep it a prototype: no auth, single user, small vertical slices that each run end to end.
