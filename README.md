@@ -72,17 +72,11 @@ You need Node 20+ and a Gemini API key ([free from Google AI Studio](https://ais
 This repo holds several projects, so the clone below fetches only the `bookshelf-bot` folder:
 
 ```bash
-git clone --filter=blob:none --sparse https://github.com/anushkav03/mini-projects.git
-cd mini-projects
-git sparse-checkout set bookshelf-bot
-cd bookshelf-bot
-cp .env.example .env      # paste your key into GEMINI_API_KEY
-npm install               # also generates the Prisma client
-npm run db:migrate        # creates prisma/dev.db
-npm run dev               # http://localhost:3000
+1. Clone the project
+2. You need a Gemini API key ([free from Google AI Studio](https://aistudio.google.com/apikey)). Paste your key into GEMINI_API_KEY in the .env file
+3. `npm install` to install dependencies
+4. `npm run db:migrate`
+5. `npm run dev`
+
 ```
 
-Also handy:
-- `npm test` runs the extraction, dedupe and search tests.
-- `npm run eval -- --model <name> --prompt <file.txt>` scores a model and prompt against hand-checked photos (3 runs: precision, recall, F1).
-- `npm run db:studio` lets you browse the database.
