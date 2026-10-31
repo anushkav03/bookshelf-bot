@@ -14,6 +14,40 @@ At my last count in 2016, my family owned over 2,000 books. I don't live at home
 Upload a photo → Gemini API call → review output & any flagged books → saved to SQLite database → Explore library
 ```
 
+```mermaid
+flowchart TB
+    subgraph browser["Browser"]
+        scan["Scan form"]
+        review["Review table"]
+        manual["Manual form"]
+        library["Library and shelf<br/>search runs here"]
+    end
+
+    subgraph server["Next.js server"]
+        scanShelf["scanShelf"]
+        save["saveBooks, addBook"]
+        clearLibrary["clearLibrary"]
+        gemini["gemini.ts"]
+        extraction["extraction.ts<br/>Zod check"]
+        books["books.ts<br/>skips duplicates"]
+        db["db.ts<br/>Prisma"]
+    end
+
+    api(["Gemini API"])
+    sqlite[("SQLite")]
+
+    scan -->|photo| scanShelf --> gemini
+    gemini <-->|"photo, JSON"| api
+    gemini -->|JSON| extraction
+    extraction -->|"books and flags"| review
+    review -->|"approved rows"| save
+    manual -->|"title, author"| save
+    save --> books
+    books <--> db <--> sqlite
+    books -->|"all books"| library
+    library -->|"clear all"| clearLibrary --> db
+```
+
 1. **Upload.** Drop in a shelf photo up to 14 MB. It goes to a Next.js Server Action which calls the Gemini API to extract the titles and authors.
 2. **Extract.** Gemini (`gemini-3.5-flash-lite` by default) returns JSON that follows a schema: title, author and a flag of `ok`, `unsure` or `missing` to describe the extraction.
 3. **Clean.** Zod does a first pass on checking the output (trim, drop duplicates, fix flags that contradict themselves ex. a "missing" book that has a title is changed to "unsure".)
@@ -71,12 +105,13 @@ You need Node 20+ and a Gemini API key ([free from Google AI Studio](https://ais
 
 This repo holds several projects, so the clone below fetches only the `bookshelf-bot` folder:
 
-```bash
+```
 1. Clone the project
-2. You need a Gemini API key ([free from Google AI Studio](https://aistudio.google.com/apikey)). Paste your key into GEMINI_API_KEY in the .env file
-3. `npm install` to install dependencies
-4. `npm run db:migrate`
-5. `npm run dev`
+2. You need a Gemini API key ([free from Google AI Studio](https://aistudio.google.com/apikey))
+3. Paste your key into GEMINI_API_KEY in the .env.example file, and change the filename to .env
+4. `npm install` to install dependencies
+5. `npm run db:migrate`
+6. `npm run dev`
 
 ```
 
