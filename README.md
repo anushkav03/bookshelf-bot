@@ -6,7 +6,11 @@ At my last count in 2016, my family owned over 2,000 books. I don't live at home
 
 **Live demo:**
 
-<!-- screenshots + demo video go here -->
+
+
+Uploading bookshelf_bot_demo.mp4…
+
+
 
 ## How it works
 
