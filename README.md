@@ -101,10 +101,6 @@ It's hard to pre-empt the specifics of an agent's decisions (ex. that it would g
  
 ## Running locally
 
-You need Node 20+ and a Gemini API key ([free from Google AI Studio](https://aistudio.google.com/apikey)).
-
-This repo holds several projects, so the clone below fetches only the `bookshelf-bot` folder:
-
 ```
 1. Clone the project
 2. You need a Gemini API key ([free from Google AI Studio](https://aistudio.google.com/apikey))
