@@ -4,12 +4,7 @@ Take a photo of a pile of books: Bookshelf Bot reads the spines, lets you edit w
 
 At my last count in 2016, my family owned over 2,000 books. I don't live at home anymore and rather miss being surrounded by my fabulous collection. This is a fun way to keep track of what I have, more practically avoid buying duplicates, and (soon) identify trends and patterns in my collection.
 
-**Live demo:**
-
-
-
-Uploading bookshelf_bot_demo.mp4…
-
+**Demo video link:** https://youtu.be/VBGg2QhMU_Y
 
 
 ## How it works
